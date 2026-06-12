@@ -35,9 +35,14 @@
         <a href="#">WEARS</a>
       </div>
       <div class="nav-right">
-        <button class="icon-btn search-btn"><i class="fa-solid fa-search"></i></button>
-        <button class="icon-btn desktop-only"><i class="fa-regular fa-heart"></i></button>
-        <button class="icon-btn"><i class="fa-solid fa-bag-shopping"></i></button>
+        <button class="icon-btn desktop-only" id="nav-wishlist-btn" style="position:relative;">
+          <i class="fa-regular fa-heart"></i>
+          <span id="wishlist-count" class="cart-badge" style="background:#ff3333;">0</span>
+        </button>
+        <button class="icon-btn" id="nav-cart-btn" style="position:relative;">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
         <button class="icon-btn theme-toggle" id="theme-btn"><i class="fa-regular fa-moon"></i></button>
       </div>
     </div>
@@ -52,7 +57,7 @@
     <div class="hero-content">
       <h1 class="hero-title reveal-text">FEARLESS <br> FASHION</h1>
       <p class="hero-subtitle reveal-text delay-1">Oversized everything. Own the streets.</p>
-      <button class="hero-cta reveal-text delay-2">SHOP THE DROP</button>
+      <button class="hero-cta reveal-text delay-2" id="shop-drop-btn">SHOP THE DROP</button>
     </div>
   </header>
 
@@ -72,6 +77,24 @@
 
     <div class="grid-container" id="product-grid">
       <!-- JS will populate products here -->
+    </div>
+  </section>
+
+  <!-- Collections Section -->
+  <section class="product-grid-section" id="collections">
+    <div class="section-header">
+      <h2 class="reveal-text">COLLECTIONS</h2>
+    </div>
+    <div class="grid-container" id="collections-grid">
+    </div>
+  </section>
+
+  <!-- Sale Section -->
+  <section class="product-grid-section" id="sale">
+    <div class="section-header">
+      <h2 class="reveal-text">SALE</h2>
+    </div>
+    <div class="grid-container" id="sale-grid">
     </div>
   </section>
 
@@ -103,7 +126,7 @@
   </div>
 
   <!-- WhatsApp Button -->
-  <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-btn">
+  <a href="https://wa.me/01012473975" target="_blank" class="whatsapp-btn">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
@@ -144,6 +167,49 @@
     </div>
   </footer>
 
+  <!-- Cart Modal -->
+  <div id="cart-modal-backdrop" class="hidden">
+    <div class="quick-view-modal" style="max-width: 600px;">
+      <button class="close-modal" id="close-cart-btn"><i class="fa-solid fa-times"></i></button>
+      <div class="modal-content">
+        <div class="modal-details" style="width:100%;">
+          <h2 style="margin-bottom:2rem; text-align:center;">YOUR CART</h2>
+          <div id="cart-items-container" style="max-height: 300px; overflow-y: auto; margin-bottom: 1.5rem; padding-right: 1rem;">
+            <!-- JS will populate cart items -->
+            <p id="empty-cart-msg" style="text-align:center; color:#888;">Your cart is empty.</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:1.5rem; font-weight:bold; border-top: 1px solid rgba(128,128,128,0.2); padding-top: 1rem; margin-bottom: 2rem;">
+            <span>TOTAL:</span>
+            <span>$<span id="cart-total-price">0</span></span>
+          </div>
+          <div id="checkout-section">
+            <h3 style="margin-bottom:1rem; font-size: 1rem; color: #888;">CHECKOUT DETAILS</h3>
+            <input type="text" id="checkout-name" placeholder="Full Name" style="width:100%; padding:1rem; margin-bottom:1rem; background:var(--secondary-color); border:none; color:var(--text-color); font-family:var(--font-body); font-size:1rem; outline:none;">
+            <input type="text" id="checkout-address" placeholder="Shipping Address" style="width:100%; padding:1rem; margin-bottom:1rem; background:var(--secondary-color); border:none; color:var(--text-color); font-family:var(--font-body); font-size:1rem; outline:none;">
+            <button id="checkout-btn" class="hero-cta" style="width:100%;">CONFIRM ORDER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlist-modal-backdrop" class="hidden">
+    <div class="quick-view-modal" style="max-width: 600px;">
+      <button class="close-modal" id="close-wishlist-btn"><i class="fa-solid fa-times"></i></button>
+      <div class="modal-content">
+        <div class="modal-details" style="width:100%;">
+          <h2 style="margin-bottom:2rem; text-align:center;">YOUR WISHLIST</h2>
+          <div id="wishlist-items-container" style="max-height: 400px; overflow-y: auto; margin-bottom: 1.5rem; padding-right: 1rem;">
+            <!-- JS will populate wishlist items -->
+            <p id="empty-wishlist-msg" style="text-align:center; color:#888;">Your wishlist is empty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
   <script src="script.js"></script>
 </body>
 </html>

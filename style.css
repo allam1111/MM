@@ -33,7 +33,13 @@ button { cursor: pointer; font-family: var(--font-body); }
 #navbar.scrolled { background-color: var(--bg-color); color: var(--text-color); padding: 1rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
 .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
 .nav-left, .nav-right { display: flex; align-items: center; gap: 1.5rem; flex: 1; }
-.nav-right { justify-content: flex-end; }
+.nav-right { justify-content: flex-end; position: relative; }
+.search-container { display: flex; align-items: center; position: relative; }
+.search-input { width: 0; opacity: 0; border: none; border-bottom: 1px solid currentColor; background: transparent; color: inherit; padding: 0.2rem 0.5rem; transition: width 0.3s ease, opacity 0.3s ease; font-family: var(--font-body); outline: none; }
+.search-input.active { width: 150px; opacity: 1; margin-right: 0.5rem; }
+#nav-cart-btn { position: relative; }
+.cart-badge { position: absolute; top: -5px; right: -8px; background: var(--accent-color); color: #fff; border-radius: 50%; font-size: 0.7rem; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-weight: bold; opacity: 0; transition: 0.3s; }
+.cart-badge.show { opacity: 1; }
 .nav-brand { flex: 1; text-align: center; }
 .nav-brand a { font-family: var(--font-heading); font-size: 2.5rem; letter-spacing: 2px; }
 .nav-links { display: flex; gap: 2rem; }
@@ -54,10 +60,10 @@ button { cursor: pointer; font-family: var(--font-body); }
 .hero-cta { background: #fff; color: #000; padding: 1rem 3rem; font-size: 1.2rem; font-weight: 800; border: none; border-radius: 50px; transition: 0.3s; }
 .hero-cta:hover { background: var(--accent-color); color: #fff; transform: scale(1.05); }
 
-.reveal-text { opacity: 0; transform: translateY(50px); transition: all 1s ease; }
+.reveal-text { opacity: 0; transform: translateY(50px); transition: all 0.4s ease; }
 .reveal-text.active { opacity: 1; transform: translateY(0); }
-.delay-1 { transition-delay: 0.2s; }
-.delay-2 { transition-delay: 0.4s; }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
 
 .product-grid-section { padding: 6rem 2rem; max-width: 1400px; margin: 0 auto; }
 .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
@@ -83,10 +89,10 @@ button { cursor: pointer; font-family: var(--font-body); }
 .product-price { display: flex; flex-direction: column; align-items: flex-end; font-family: var(--font-heading); font-size: 1.2rem; }
 .old-price { text-decoration: line-through; color: #888; font-size: 0.9rem; }
 
-#quick-view-modal-backdrop { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 2000; display: flex; justify-content: center; align-items: center; padding: 2rem; opacity: 1; transition: opacity 0.3s; }
-#quick-view-modal-backdrop.hidden { opacity: 0; pointer-events: none; }
+#quick-view-modal-backdrop, #dashboard-modal-backdrop, #cart-modal-backdrop, #wishlist-modal-backdrop { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 2000; display: flex; justify-content: center; align-items: center; padding: 2rem; opacity: 1; transition: opacity 0.3s; }
+#quick-view-modal-backdrop.hidden, #dashboard-modal-backdrop.hidden, #cart-modal-backdrop.hidden, #wishlist-modal-backdrop.hidden { opacity: 0; pointer-events: none; }
 .quick-view-modal { background: var(--bg-color); color: var(--text-color); width: 100%; max-width: 1000px; max-height: 90vh; border-radius: 10px; overflow: hidden; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.5); transform: translateY(0); transition: transform 0.3s; }
-#quick-view-modal-backdrop.hidden .quick-view-modal { transform: translateY(50px); }
+#quick-view-modal-backdrop.hidden .quick-view-modal, #dashboard-modal-backdrop.hidden .quick-view-modal, #cart-modal-backdrop.hidden .quick-view-modal, #wishlist-modal-backdrop.hidden .quick-view-modal { transform: translateY(50px); }
 .close-modal { position: absolute; top: 1rem; right: 1rem; background: var(--bg-color); border: none; color: var(--text-color); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 10; font-size: 1.2rem; }
 .modal-content { display: flex; height: 100%; }
 .modal-image { flex: 1; background: var(--secondary-color); }
@@ -97,7 +103,7 @@ button { cursor: pointer; font-family: var(--font-body); }
 .size-selector h4 { font-family: var(--font-body); font-size: 0.9rem; margin-bottom: 1rem; color: #888; }
 .size-options { display: flex; gap: 1rem; margin-bottom: 3rem; }
 .size-btn { background: none; border: 1px solid var(--text-color); color: var(--text-color); width: 50px; height: 50px; font-weight: 600; transition: 0.3s; }
-.size-btn:hover { background: var(--text-color); color: var(--bg-color); }
+.size-btn:hover, .size-btn.active { background: var(--text-color); color: var(--bg-color); }
 .add-to-cart-btn { background: var(--text-color); color: var(--bg-color); border: none; padding: 1.5rem; font-size: 1.2rem; font-weight: 800; width: 100%; margin-bottom: 2rem; }
 .add-to-cart-btn:hover { background: var(--accent-color); color: #fff; }
 .description { line-height: 1.6; color: #888; }
@@ -122,6 +128,12 @@ button { cursor: pointer; font-family: var(--font-body); }
 .social-icons { display: flex; gap: 1rem; font-size: 1.5rem; }
 .footer-bottom { text-align: center; padding: 2rem; border-top: 1px solid rgba(128,128,128,0.2); color: #888; }
 
+#toast-container { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 0.5rem; z-index: 9999; }
+.toast { background: var(--text-color); color: var(--bg-color); padding: 1rem 2rem; border-radius: 5px; font-weight: 600; font-family: var(--font-body); box-shadow: 0 5px 15px rgba(0,0,0,0.2); animation: slideUp 0.3s ease forwards; display: flex; align-items: center; gap: 1rem; }
+.toast.success { border-left: 4px solid #25D366; }
+.toast.error { border-left: 4px solid var(--accent-color); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
 @media (max-width: 768px) {
   .desktop-only { display: none !important; }
   .mobile-only { display: flex; }
